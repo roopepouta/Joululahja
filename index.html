@@ -8,7 +8,7 @@
         :root {
             --bg-color: #f4f1ea;
             --card-bg: #ffffff;
-            --primary: #b8332a; /* Joulunpunainen */
+            --primary: #b8332a;
             --primary-hover: #96261f;
             --text-main: #2c2c2c;
             --text-muted: #6e6e6e;
@@ -36,13 +36,11 @@
             text-align: center;
             max-width: 500px;
             margin-bottom: 28px;
-            /* Pehmeä 3D-liukuväri taustalle */
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(242, 238, 230, 0.80));
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             padding: 20px 26px;
             border-radius: 18px;
-            /* Hienovarainen valoreuna ja kohottava varjo */
             border: 1px solid rgba(255, 255, 255, 0.8);
             box-shadow: 
                 0 12px 28px rgba(45, 35, 25, 0.14),
@@ -57,7 +55,7 @@
         }
 
         p.subtitle {
-            color: #2b2623; /* Tumma, lämmin hiilenharmaa */
+            color: #2b2623;
             margin-top: 0;
             font-size: 0.98rem;
             font-weight: 500;
@@ -73,7 +71,6 @@
         }
 
         .coupon {
-            /* Kolmiulotteinen, hieman kupera pinta */
             background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(245, 240, 232, 0.78) 100%);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -81,7 +78,6 @@
             border-radius: 18px;
             padding: 24px;
             position: relative;
-            /* Kerrostetut varjot: kaukovarjo + lähivarjo + yläreunan valojuova */
             box-shadow: 
                 0 14px 30px rgba(45, 35, 25, 0.16),
                 0 4px 8px rgba(45, 35, 25, 0.08),
@@ -98,11 +94,11 @@
 
         .coupon p {
             margin: 0 0 18px 0;
-            color: #24201e; /* Selkeä tumma sävy */
+            color: #24201e;
             font-size: 0.98rem;
             font-weight: 500;
             line-height: 1.45;
-            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8); /* Pehmeä vaalea hehku tekstin taakse */
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
         }
 
         .coupon:not(.used):hover {
@@ -125,7 +121,6 @@
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
             cursor: pointer;
             width: 100%;
-            /* Paksu tummanpunainen alareuna luo 3D-napin paksuuden */
             box-shadow: 
                 0 3px 0 #751913,
                 0 5px 6px rgba(117, 25, 19, 0.35),
@@ -153,7 +148,6 @@
             0 3px 6px rgba(117, 25, 19, 0.3);
         }
 
-        /* Käytetyn kupongin tyylit */
         .coupon.used {
             background: rgba(225, 220, 212, 0.75);
             border-color: #9e978c;
