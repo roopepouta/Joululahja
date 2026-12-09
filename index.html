@@ -176,6 +176,32 @@
             font-weight: bold;
             color: var(--primary);
         }
+        .used-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .used-badge {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .undo-btn {
+            background: none;
+            border: none;
+            color: #5c5750;
+            font-size: 0.82rem;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .undo-btn:hover {
+            color: var(--primary);
+        }
     </style>
 </head>
 <body>
@@ -195,38 +221,38 @@
         const KUPONGIT = [
             {
                 id: "kuponki_1",
-                title: "30 min niska-hartiahieronta",
-                description: "Lunastettavissa minä iltana tahansa sohvan nurkassa."
+                otsikko: "30 min niska-hartiahieronta",
+                kuvaus: "Lunastettavissa minä iltana tahansa sohvan nurkassa."
             },
             {
                 id: "kuponki_2",
-                title: "30 min niska-hartiahieronta",
-                description: "Lunastettavissa minä iltana tahansa sohvan nurkassa."
+                otsikko: "30 min niska-hartiahieronta",
+                kuvaus: "Lunastettavissa minä iltana tahansa sohvan nurkassa."
             },
             {
                 id: "kuponki_3",
-                title: "Muussi & makkarapihvit",
-                description: "Minä hoidan kauppareissun, kokkauksen ja tiskit."
+                otsikko: "Muussi & makkarapihvit",
+                kuvaus: "Minä hoidan kauppareissun, kokkauksen ja tiskit."
             },
             {
                 id: "kuponki_4",
-                title: "Kaalilaatikko",
-                description: "Minä hoidan kauppareissun, kokkauksen ja tiskit."
+                otsikko: "Kaalilaatikko",
+                kuvaus: "Minä hoidan kauppareissun, kokkauksen ja tiskit."
             },
             {
                 id: "kuponki_5",
-                title: "Aamiainen sänkyyn",
-                description: "Tuoretta kahvia ja herkkuaamiainen viikonloppuna."
+                otsikko: "Aamiainen sänkyyn",
+                kuvaus: "Tuoretta kahvia ja herkkuaamiainen viikonloppuna."
             },
             {
                 id: "kuponki_6",
-                title: "Leffailta",
-                description: "Sinä valitset elokuvan (ilman vastaväitteitä) ja minä tarjoan herkut."
+                otsikko: "Leffailta",
+                kuvaus: "Sinä valitset elokuvan (ilman vastaväitteitä) ja minä tarjoan herkut."
             },
             {
                 id: "kuponki_7",
-                title: "Skanssi reissu",
-                description: "Sisältää vapaavalintaisen juoman sinun päättämästä kahvilasta."
+                otsikko: "Skanssi reissu",
+                kuvaus: "Sisältää vapaavalintaisen juoman sinun päättämästä kahvilasta."
             }
         ];
         
@@ -259,12 +285,17 @@
                 kortti.className = `coupon ${onKaytetty ? "used" : ""}`;
 
                 kortti.innerHTML = `
-                    <h2>${kuponki.title}</h2>
-                    <p>${kuponki.description}</p>
+                    <h2>${kuponki.otsikko}</h2>
+                    <p>${kuponki.kuvaus}</p>
                     <button class="btn" ${onKaytetty ? "disabled" : ""} onclick="lunastaKuponki('${kuponki.id}')">
                         ${onKaytetty ? "Kuponki käytetty" : "Lunasta kuponki 🎁"}
                     </button>
-                    ${onKaytetty ? `<div class="used-badge">✓ Lunastettu ${kaytetyt[kuponki.id]}</div>` : ""}
+                    ${onKaytetty ? `
+                        <div class="used-footer">
+                            <span class="used-badge">✓ Lunastettu ${kaytetyt[kuponki.id]}</span>
+                            <button class="undo-btn" onclick="palautaKuponki('${kuponki.id}')">Peruuta lunastus</button>
+                        </div>
+                    ` : ""}
                 `;
 
                 container.appendChild(kortti);
@@ -276,18 +307,31 @@
             const kuponki = KUPONGIT.find(k => k.id === id);
             if (!kuponki) return;
 
-            const vahvistus = confirm(`Haluatko varmasti käyttää kupongin:\n"${kuponki.title}"?\n\nKuponki merkitään käytetyksi.`);
+            const vahvistus = confirm(`Haluatko varmasti käyttää kupongin:\n"${kuponki.otsikko}"?\n\nKuponki merkitään käytetyksi ja sinut ohjataan WhatsAppiin.`);
             
             if (vahvistus) {
                 tallennaKaytetty(id);
                 piirraKupongit();
 
-                // Muodostetaan WhatsApp-viesti
-                const viesti = `Moi! Haluan lunastaa joululahjakupongin: "${kuponki.title}" 🎁`;
+                const viesti = `Moi! Haluan lunastaa joululahjakupongin: "${kuponki.otsikko}"`;
                 const waUrl = `https://wa.me/${OMA_PUHELINNUMERO}?text=${encodeURIComponent(viesti)}`;
                 
-                // Avataan WhatsApp
                 window.location.href = waUrl;
+            }
+        }
+
+        // Palautustoiminto vahinkopainalluksille
+        function palautaKuponki(id) {
+            const kuponki = KUPONGIT.find(k => k.id === id);
+            if (!kuponki) return;
+
+            const vahvistus = confirm(`Haluatko palauttaa kupongin "${kuponki.otsikko}" takaisin käyttämättömäksi?`);
+            
+            if (vahvistus) {
+                const kaytetyt = haeKaytetyt();
+                delete kaytetyt[id];
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(kaytetyt));
+                piirraKupongit();
             }
         }
 
